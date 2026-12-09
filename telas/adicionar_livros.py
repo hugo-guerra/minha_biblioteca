@@ -5,6 +5,7 @@ def abrir_tela_adicionar(janela_principal):
     janela = tk.Toplevel(janela_principal)
     janela.title("Adicionar um Livro")
     janela.geometry("1200x600")
+    janela.minsize(1200, 600)
 
     titulo = tk.Label(janela, text="Cadastramento de Livros", font=("Arial, 15"))
     titulo.pack()

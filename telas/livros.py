@@ -7,7 +7,6 @@ def abrir_tela_livros(janela_principal):
 
     janela_principal.title("Biblioteca")
     janela_principal.state("zoomed")
-    janela_principal.minsize(900, 500)
 
     titulo_principal = tk.Frame(janela_principal, padx=30, pady=20)
     titulo_principal.pack(fill="both", expand=True)
