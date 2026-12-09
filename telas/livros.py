@@ -1,6 +1,5 @@
 import tkinter as tk
 from tkinter import ttk
-import sqlite3
 from telas.adicionar_livros import abrir_tela_adicionar
 
 
