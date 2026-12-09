@@ -73,10 +73,6 @@ def abrir_tela_adicionar(janela_principal):
         else:
             messagebox.showinfo("Sucesso!", "Livro adicionado com sucesso!")
 
-            if campo_tenho.get() == "" or campo_lido.get() == "":
-                messagebox.showwarning("Atenção!", "Selecione Sim ou Não!")
-
-        # ATENÇÃO VERIFICAR O NOME TANTO DO CAMPO_LIDO QUANTO DO CAMPO_TENHO NO BANCO DE DADOS
 
         
         
