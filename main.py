@@ -18,7 +18,7 @@ tabela_livros = tk.Frame(titulo_principal)
 tabela_livros.pack(fill="x")
 
 colunas = ("titulos", "generos", "autores", "lancamento", "paginas", "nota", "lido", "quantidade_de_livros", "tenho")
-tabela = ttk.Treeview(tabela_livros, columns=colunas, show="headings", height=20)
+tabela = ttk.Treeview(tabela_livros, columns=colunas, show="headings", height=35)
 
 tabela.heading("titulos", text="Títulos")
 tabela.heading("generos", text="Gêneros")
@@ -42,6 +42,14 @@ tabela.column("tenho", width=20, anchor="center")
 
 tabela.pack(fill="x", expand=True)
 
+botoes = tk.Frame(titulo_principal)
 
+botoes.pack(fill="x", side="bottom", pady=20)
+
+botao_adicionar = ttk.Button(botoes, text="Adicionar", width=25)
+botao_adicionar.pack(side="left")
+
+botao_autores = ttk.Button(botoes, text="Autores", width=25)
+botao_autores.pack(side="right")
 
 janela_principal.mainloop()
