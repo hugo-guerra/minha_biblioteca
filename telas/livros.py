@@ -6,7 +6,7 @@ from telas.adicionar_livros import abrir_tela_adicionar
 def abrir_tela_livros(janela_principal):
 
     janela_principal.title("Biblioteca")
-    janela_principal.geometry("1200x650")
+    janela_principal.state("zoomed")
     janela_principal.minsize(900, 500)
 
     titulo_principal = tk.Frame(janela_principal, padx=30, pady=20)
