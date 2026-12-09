@@ -6,49 +6,52 @@ def abrir_tela_adicionar(janela_principal):
     janela.title("Adicionar um Livro")
     janela.geometry("1200x600")
 
+    titulo = tk.Label(janela, text="Cadastramento de Livros", font=("Arial, 15"))
+    titulo.pack()
+
     tk.Label(janela, text="Título:").pack()
 
-    campo_titulo = tk.Entry(janela)
+    campo_titulo = tk.Entry(janela, width=35, font=("Arial", 12))
     campo_titulo.pack()
 
     tk.Label(janela, text="Gênero:").pack()
 
-    campo_genero = tk.Entry(janela)
+    campo_genero = tk.Entry(janela, width=35, font=("Arial", 12))
     campo_genero.pack()
 
     tk.Label(janela, text="Autor:").pack()
 
-    campo_autor = tk.Entry(janela)
+    campo_autor = tk.Entry(janela, width=35, font=("Arial", 12))
     campo_autor.pack()
 
     tk.Label(janela, text="Lançamento:").pack()
 
-    campo_lancamento = tk.Entry(janela)
+    campo_lancamento = tk.Entry(janela, width=35, font=("Arial", 12))
     campo_lancamento.pack()
 
     tk.Label(janela, text="Páginas:").pack()
 
-    campo_paginas = tk.Entry(janela)
+    campo_paginas = tk.Entry(janela, width=35, font=("Arial", 12))
     campo_paginas.pack()
 
     tk.Label(janela, text="Nota:").pack()
 
-    campo_nota = tk.Entry(janela)
+    campo_nota = tk.Entry(janela, width=35, font=("Arial", 12))
     campo_nota.pack()
 
     tk.Label(janela, text="Lido:").pack()
 
-    campo_lido = tk.Entry(janela)
+    campo_lido = tk.Entry(janela, width=35, font=("Arial", 12))
     campo_lido.pack()
 
     tk.Label(janela, text="Número do Livro:").pack()
 
-    campo_numlivro = tk.Entry(janela)
+    campo_numlivro = tk.Entry(janela, width=35, font=("Arial", 12))
     campo_numlivro.pack()
 
     tk.Label(janela, text="Tenho:").pack()
 
-    campo_tenho = tk.Entry(janela)
+    campo_tenho = tk.Entry(janela, width=35, font=("Arial", 12))
     campo_tenho.pack()
 
     def adicionar():
