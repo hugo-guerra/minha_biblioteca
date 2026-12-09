@@ -14,8 +14,11 @@ titulo_principal.pack(fill="both", expand=True)
 titulo = tk.Label(titulo_principal, text="Biblioteca", font=("Ariel, 20"))
 titulo.pack(pady=(0,35))
 
+tabela_livros = tk.Frame(titulo_principal)
+tabela_livros.pack(fill="x")
+
 colunas = ("titulos", "generos", "autores", "lancamento", "paginas", "nota", "lido", "quantidade_de_livros", "tenho")
-tabela = ttk.Treeview(janela_principal, columns=colunas, show="headings")
+tabela = ttk.Treeview(tabela_livros, columns=colunas, show="headings", height=20)
 
 tabela.heading("titulos", text="Títulos")
 tabela.heading("generos", text="Gêneros")
@@ -27,17 +30,17 @@ tabela.heading("lido", text="Lido")
 tabela.heading("quantidade_de_livros", text="N° de Livros")
 tabela.heading("tenho", text="Tenho")
 
-tabela.column("titulos", width=150)
-tabela.column("generos", width=130)
-tabela.column("autores", width=100)
-tabela.column("lancamento", width=90)
-tabela.column("paginas", width=40)
-tabela.column("nota", width=20)
-tabela.column("lido", width=20)
-tabela.column("quantidade_de_livros", width=20)
-tabela.column("tenho", width=20)
+tabela.column("titulos", width=150, anchor="center")
+tabela.column("generos", width=130, anchor="center")
+tabela.column("autores", width=100, anchor="center")
+tabela.column("lancamento", width=90, anchor="center")
+tabela.column("paginas", width=40, anchor="center")
+tabela.column("nota", width=20, anchor="center")
+tabela.column("lido", width=20, anchor="center")
+tabela.column("quantidade_de_livros", width=20, anchor="center")
+tabela.column("tenho", width=20, anchor="center")
 
-tabela.pack(fill="both", expand=True)
+tabela.pack(fill="x", expand=True)
 
 
 
