@@ -1,6 +1,7 @@
 import tkinter as tk
 from tkinter import ttk
 import sqlite3
+from adicionar_livros import abrir_tela_adicionar
 
 janela_principal = tk.Tk()
 
@@ -46,7 +47,7 @@ botoes = tk.Frame(titulo_principal)
 
 botoes.pack(fill="x", side="bottom", pady=20)
 
-botao_adicionar = ttk.Button(botoes, text="Adicionar", width=25)
+botao_adicionar = ttk.Button(botoes, text="Adicionar", width=25, command=lambda: abrir_tela_adicionar(janela_principal))
 botao_adicionar.pack(side="left")
 
 botao_autores = ttk.Button(botoes, text="Autores", width=25)
