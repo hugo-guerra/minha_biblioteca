@@ -61,8 +61,16 @@ def abrir_tela_autores(janela):
         else:
             messagebox.showinfo("Sucesso!", "Autor cadastrado com sucesso!")
 
+    def apagar_autor():
+        selecionado = lista_autores.selection()
+
+        if not selecionado:
+            messagebox.showwarning("Aviso", "Selecione um autor para apagar!")
+
+        lista_autores.delete(selecionado)
+
     botao_adicionar = tk.Button(frame_dados, text="Adicionar", width=20, command=adicionar)
     botao_adicionar.grid(row=6, column=0, pady=20)
 
-    botao_apagar = tk.Button(frame_lista, text="Apagar", width=20)
+    botao_apagar = tk.Button(frame_lista, text="Apagar", width=20, command=apagar_autor)
     botao_apagar.pack(pady=33)
