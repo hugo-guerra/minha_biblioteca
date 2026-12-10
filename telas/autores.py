@@ -1,5 +1,5 @@
 import tkinter as tk
-from tkinter import ttk
+from tkinter import ttk, messagebox
 
 def abrir_tela_autores(janela):
     tela = tk.Toplevel(janela)
@@ -11,25 +11,25 @@ def abrir_tela_autores(janela):
     titulo = tk.Label(tela, text="Cadastramento de Autores", font=("Arial", 15))
     titulo.pack()
 
-    freme_dados = tk.Frame(tela, padx=30, pady=20)
-    freme_dados.pack(side="left", expand=True)
+    frame_dados = tk.Frame(tela, padx=30, pady=20)
+    frame_dados.pack(side="left", expand=True)
 
-    nome_autor = tk.Label(freme_dados,text="Nome:")
+    nome_autor = tk.Label(frame_dados,text="Nome:")
     nome_autor.grid(row=0, column=0, sticky="w")
 
-    nome = tk.Entry(freme_dados, width=50)
+    nome = tk.Entry(frame_dados, width=50)
     nome.grid(row=1, column=0, pady=(5, 35))
 
-    nacionalidade_autor = tk.Label(freme_dados, text="Nacionalidade:")
+    nacionalidade_autor = tk.Label(frame_dados, text="Nacionalidade:")
     nacionalidade_autor.grid(row=2, column=0, sticky="w")
 
-    nacionalidade = tk.Entry(freme_dados, width=50)
+    nacionalidade = tk.Entry(frame_dados, width=50)
     nacionalidade.grid(row=3, column=0, pady=(5, 35))
 
-    nascimento_autor = tk.Label(freme_dados, text="Nascimento:")
+    nascimento_autor = tk.Label(frame_dados, text="Nascimento:")
     nascimento_autor.grid(row=4, column=0, sticky="w")
 
-    nascimento = tk.Entry(freme_dados, width=50)
+    nascimento = tk.Entry(frame_dados, width=50)
     nascimento.grid(row=5, column=0, pady=(5, 35))
 
 
@@ -39,7 +39,7 @@ def abrir_tela_autores(janela):
     titulo_lista = tk.Label(frame_lista, text="Lista de Autores:")
     titulo_lista.pack(anchor="w")
 
-    lista_autores = ttk.Treeview(frame_lista, columns=("Nome", "Nascionalidade", "Nascimento"), show="headings", height=8)
+    lista_autores = ttk.Treeview(frame_lista, columns=("nome", "nascionalidade", "nascimento"), show="headings", height=8)
 
     lista_autores.heading("nome", text="Nome")
     lista_autores.heading("nascionalidade", text="Nascionalidade")
@@ -50,4 +50,20 @@ def abrir_tela_autores(janela):
     lista_autores.column("nascimento", width=150)
 
     lista_autores.pack()
+
+    def adicionar():
+        nome1 = nome.get().strip()
+        nascionalidade1 = nacionalidade.get().strip()
+        nascimento1 = nascimento.get().strip()
+
+        if not all([nome1, nascionalidade1, nascimento1]):
+            messagebox.showerror("Tem alguma coisa errada!", "Preencha todos os campos!")
+        else:
+            messagebox.showinfo("Sucesso!", "Autor cadastrado com sucesso!")
+
+    botao_adicionar = tk.Button(frame_dados, text="Adicionar", width=20, command=adicionar)
+    botao_adicionar.grid(row=7, column=0, pady=20)
+
+    botao_apagar = tk.Button(frame_dados, text="Apagar", width=20)
+    botao_apagar.pack(pady=15)
 

@@ -6,6 +6,7 @@ def abrir_tela_adicionar(janela_principal):
     janela.title("Adicionar um Livro")
     janela.geometry("1200x600")
     janela.minsize(1200, 600)
+    janela.resizable(False, False)
 
     titulo = tk.Label(janela, text="Cadastramento de Livros", font=("Arial, 15"))
     titulo.pack()
@@ -72,5 +73,5 @@ def abrir_tela_adicionar(janela_principal):
             messagebox.showwarning("Tem alguma coisa errado!", "Preencha todos os campos!")
         else:
             messagebox.showinfo("Sucesso!", "Livro adicionado com sucesso!")
-                
+
     ttk.Button(janela,text="Adicionar", command=adicionar).pack()

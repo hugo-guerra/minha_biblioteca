@@ -1,6 +1,7 @@
 import tkinter as tk
 from tkinter import ttk
 from telas.adicionar_livros import abrir_tela_adicionar
+from telas.autores import abrir_tela_autores
 
 def abrir_tela_livros(janela_principal):
 
@@ -48,7 +49,7 @@ def abrir_tela_livros(janela_principal):
     botao_adicionar = ttk.Button(botoes, text="Adicionar", width=25, command=lambda: abrir_tela_adicionar(janela_principal))
     botao_adicionar.pack(side="left")
 
-    botao_autores = ttk.Button(botoes, text="Autores", width=25)
+    botao_autores = ttk.Button(botoes, text="Autores", width=25, command=lambda: abrir_tela_autores(janela_principal))
     botao_autores.pack(side="right")
 
     janela_principal.mainloop()
