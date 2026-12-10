@@ -17,19 +17,19 @@ def abrir_tela_autores(janela):
     nome_autor = tk.Label(frame_dados,text="Nome:")
     nome_autor.grid(row=0, column=0, sticky="w")
 
-    nome = tk.Entry(frame_dados, width=50)
+    nome = tk.Entry(frame_dados, width=50, font=("Arial", 12))
     nome.grid(row=1, column=0, pady=(5, 35))
 
     nacionalidade_autor = tk.Label(frame_dados, text="Nacionalidade:")
     nacionalidade_autor.grid(row=2, column=0, sticky="w")
 
-    nacionalidade = tk.Entry(frame_dados, width=50)
+    nacionalidade = tk.Entry(frame_dados, width=50, font=("Arial", 12))
     nacionalidade.grid(row=3, column=0, pady=(5, 35))
 
     nascimento_autor = tk.Label(frame_dados, text="Nascimento:")
     nascimento_autor.grid(row=4, column=0, sticky="w")
 
-    nascimento = tk.Entry(frame_dados, width=50)
+    nascimento = tk.Entry(frame_dados, width=50, font=("Arial", 12))
     nascimento.grid(row=5, column=0, pady=(5, 35))
 
 
@@ -62,8 +62,7 @@ def abrir_tela_autores(janela):
             messagebox.showinfo("Sucesso!", "Autor cadastrado com sucesso!")
 
     botao_adicionar = tk.Button(frame_dados, text="Adicionar", width=20, command=adicionar)
-    botao_adicionar.grid(row=7, column=0, pady=20)
+    botao_adicionar.grid(row=6, column=0, pady=20)
 
-    botao_apagar = tk.Button(frame_dados, text="Apagar", width=20)
-    botao_apagar.pack(pady=15)
-
+    botao_apagar = tk.Button(frame_lista, text="Apagar", width=20)
+    botao_apagar.pack(pady=33)
