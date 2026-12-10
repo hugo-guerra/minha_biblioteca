@@ -32,3 +32,22 @@ def abrir_tela_autores(janela):
     nascimento = tk.Entry(freme_dados, width=50)
     nascimento.grid(row=5, column=0, pady=(5, 35))
 
+
+    frame_lista = tk.Frame(tela)
+    frame_lista.pack(side="right", padx=45, pady=40)
+
+    titulo_lista = tk.Label(frame_lista, text="Lista de Autores:")
+    titulo_lista.pack(anchor="w")
+
+    lista_autores = ttk.Treeview(frame_lista, columns=("Nome", "Nascionalidade", "Nascimento"), show="headings", height=8)
+
+    lista_autores.heading("nome", text="Nome")
+    lista_autores.heading("nascionalidade", text="Nascionalidade")
+    lista_autores.heading("nascimento", text="Nascimento")
+
+    lista_autores.column("nome", width=180)
+    lista_autores.column("nascionalidade", width=150)
+    lista_autores.column("nascimento", width=150)
+
+    lista_autores.pack()
+
