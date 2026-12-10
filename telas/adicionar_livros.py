@@ -72,13 +72,5 @@ def abrir_tela_adicionar(janela_principal):
             messagebox.showwarning("Tem alguma coisa errado!", "Preencha todos os campos!")
         else:
             messagebox.showinfo("Sucesso!", "Livro adicionado com sucesso!")
-
-
-        
-        
-            
-    
+                
     ttk.Button(janela,text="Adicionar", command=adicionar).pack()
-
-
-

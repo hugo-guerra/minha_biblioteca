@@ -2,7 +2,6 @@ import tkinter as tk
 from tkinter import ttk
 from telas.adicionar_livros import abrir_tela_adicionar
 
-
 def abrir_tela_livros(janela_principal):
 
     janela_principal.title("Biblioteca")
