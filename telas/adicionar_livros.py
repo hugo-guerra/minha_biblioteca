@@ -58,27 +58,15 @@ def abrir_tela_adicionar(janela_principal):
     campo_tenho.set("")
     campo_tenho.pack(pady=(0, 10))
 
-    lista_livros = ttk.Treeview(janela, columns=("titulo", "genero", "autor", "lancamento", "paginas", "nota", "lido", "numero_de_livros", "tenho"), show="headings", height=8)
+    lista_livros = ttk.Treeview(janela, columns=("titulo", "genero", "autor", "lancamento", "paginas", "nota", "lido", "numero_de_livros", "tenho"), displaycolumns=("titulo", "genero", "autor"), show="headings", height=12)
 
     lista_livros.heading("titulo", text="Título")
     lista_livros.heading("genero", text="Gênero")
     lista_livros.heading("autor", text="Autor")
-    lista_livros.heading("lancamento", text="Lançamento")
-    lista_livros.heading("paginas", text="Páginas")
-    lista_livros.heading("nota", text="Nota")
-    lista_livros.heading("lido", text="Lido")
-    lista_livros.heading("numero_de_livros", text="N° de Livros")
-    lista_livros.heading("tenho", text="Tenho")
 
-    lista_livros.column("titulo", width=10)
-    lista_livros.column("genero", width=10)
-    lista_livros.column("autor", width=10)
-    lista_livros.column("lancamento", width=10)
-    lista_livros.column("paginas", width=10)
-    lista_livros.column("nota", width=10)
-    lista_livros.column("lido", width=10)
-    lista_livros.column("numero_de_livros", width=10)
-    lista_livros.column("tenho", width=10)
+    lista_livros.column("titulo", width=80)
+    lista_livros.column("genero", width=30)
+    lista_livros.column("autor", width=40)
 
     lista_livros.pack()
 
@@ -104,10 +92,10 @@ def abrir_tela_adicionar(janela_principal):
         if not selecionar:
             messagebox.showwarning("Aviso", "Selecione um livro para ser apagado!")
 
-        lista_livros.delete(selecionar)
+        lista_livros.delete(*selecionar)
 
     botao_adicionar = ttk.Button(janela,text="Adicionar", width=20, command=adicionar)
-    botao_adicionar.grid(row=6, column=0, pady=20)
+    botao_adicionar.pack(pady=10)
 
     botao_apagar = tk.Button(janela, text="Apagar", width=20, command=apagar_livro)
-    botao_apagar.pack(pady=33)
+    botao_apagar.pack(pady=15)
