@@ -39,6 +39,7 @@ def abrir_tela_autores(janela):
     titulo_lista = tk.Label(frame_lista, text="Lista de Autores:")
     titulo_lista.pack(anchor="w")
 
+
     lista_autores = ttk.Treeview(frame_lista, columns=("nome", "nascionalidade", "nascimento"), show="headings", height=8)
 
     lista_autores.heading("nome", text="Nome")
@@ -50,6 +51,7 @@ def abrir_tela_autores(janela):
     lista_autores.column("nascimento", width=150)
 
     lista_autores.pack()
+    
 
     def adicionar():
         nome1 = nome.get().strip()

@@ -11,52 +11,53 @@ def abrir_tela_adicionar(janela_principal):
     titulo = tk.Label(janela, text="Cadastramento de Livros", font=("Arial, 15"))
     titulo.pack()
 
-    tk.Label(janela, text="Título:").pack()
+    tk.Label(janela, text="Título:").pack(anchor="w")
 
     campo_titulo = tk.Entry(janela, width=35, font=("Arial", 12))
     campo_titulo.pack(pady=(0, 10))
 
-    tk.Label(janela, text="Gênero:").pack()
+    tk.Label(janela, text="Gênero:").pack(anchor="w")
 
     campo_genero = tk.Entry(janela, width=35, font=("Arial", 12))
     campo_genero.pack(pady=(0, 10))
 
-    tk.Label(janela, text="Autor:").pack()
+    tk.Label(janela, text="Autor:").pack(anchor="w")
 
     campo_autor = tk.Entry(janela, width=35, font=("Arial", 12))
     campo_autor.pack(pady=(0, 10))
 
-    tk.Label(janela, text="Lançamento:").pack()
+    tk.Label(janela, text="Lançamento:").pack(anchor="w")
 
     campo_lancamento = tk.Entry(janela, width=35, font=("Arial", 12))
     campo_lancamento.pack(pady=(0, 10))
 
-    tk.Label(janela, text="Páginas:").pack()
+    tk.Label(janela, text="Páginas:").pack(anchor="w")
 
     campo_paginas = tk.Entry(janela, width=35, font=("Arial", 12))
     campo_paginas.pack(pady=(0, 10))
 
-    tk.Label(janela, text="Nota:").pack()
+    tk.Label(janela, text="Nota:").pack(anchor="w")
 
     campo_nota = tk.Entry(janela, width=35, font=("Arial", 12))
     campo_nota.pack(pady=(0, 10))
 
-    tk.Label(janela, text="Número do Livro:").pack()
+    tk.Label(janela, text="Número do Livro:").pack(anchor="w")
 
     campo_numlivro = tk.Entry(janela, width=35, font=("Arial", 12))
     campo_numlivro.pack(pady=(0, 10))
 
-    tk.Label(janela, text="Lido:").pack()
+    tk.Label(janela, text="Lido:").pack(anchor="w")
 
     campo_lido = ttk.Combobox(janela, values=["Sim", "Não"], state="readonly", width=50)
     campo_lido.set("")
     campo_lido.pack(pady=(0, 10))
 
-    tk.Label(janela, text="Tenho:").pack()
+    tk.Label(janela, text="Tenho:").pack(anchor="w")
 
     campo_tenho = ttk.Combobox(janela, values=["Sim", "Não"], state="readonly", width=50)
     campo_tenho.set("")
     campo_tenho.pack(pady=(0, 10))
+
 
     lista_livros = ttk.Treeview(janela, columns=("titulo", "genero", "autor", "lancamento", "paginas", "nota", "lido", "numero_de_livros", "tenho"), displaycolumns=("titulo", "genero", "autor"), show="headings", height=12)
 
@@ -69,6 +70,7 @@ def abrir_tela_adicionar(janela_principal):
     lista_livros.column("autor", width=40)
 
     lista_livros.pack()
+
 
     def adicionar():
         titulo = campo_titulo.get().strip()
