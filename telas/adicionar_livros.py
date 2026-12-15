@@ -11,65 +11,96 @@ def abrir_tela_adicionar(janela_principal):
     titulo = tk.Label(janela, text="Cadastramento de Livros", font=("Arial, 15"))
     titulo.pack()
 
-    tk.Label(janela, text="Título:").pack(anchor="w")
+    frame_conteudo = ttk.Frame(janela)
+    frame_conteudo.pack(fill="both", expand=True)
 
-    campo_titulo = tk.Entry(janela, width=35, font=("Arial", 12))
-    campo_titulo.pack(pady=(0, 10))
+    # frame dados
+    frame_dados = ttk.Frame(frame_conteudo)
+    frame_dados.grid(row=0, column=0, padx=50, pady=20, sticky="n")
 
-    tk.Label(janela, text="Gênero:").pack(anchor="w")
+    # frame lista
+    frame_lista = ttk.Frame(frame_conteudo)
+    frame_lista.grid(row=0, column=1, padx=50, pady=20, sticky="n")
 
-    campo_genero = tk.Entry(janela, width=35, font=("Arial", 12))
-    campo_genero.pack(pady=(0, 10))
+    # titulo
+    titulo_livro = tk.Label(frame_dados, text="Título:")
+    titulo_livro.grid(row=0, column=0, sticky="w")
 
-    tk.Label(janela, text="Autor:").pack(anchor="w")
+    campo_titulo = tk.Entry(frame_dados, width=35, font=("Arial", 12))
+    campo_titulo.grid(row=1, column=0, pady=(0, 10))
 
-    campo_autor = tk.Entry(janela, width=35, font=("Arial", 12))
-    campo_autor.pack(pady=(0, 10))
+    # genero
+    genero_livro = tk.Label(frame_dados, text="Gênero:")
+    genero_livro.grid(row=2, column=0, sticky="w")
 
-    tk.Label(janela, text="Lançamento:").pack(anchor="w")
+    campo_genero = tk.Entry(frame_dados, width=35, font=("Arial", 12))
+    campo_genero.grid(row=3, column=0, pady=(0, 10))
 
-    campo_lancamento = tk.Entry(janela, width=35, font=("Arial", 12))
-    campo_lancamento.pack(pady=(0, 10))
+    # autor
+    autor_livro = tk.Label(frame_dados, text="Autor:")
+    autor_livro.grid(row=4, column=0, sticky="w")
 
-    tk.Label(janela, text="Páginas:").pack(anchor="w")
+    campo_autor = tk.Entry(frame_dados, width=35, font=("Arial", 12))
+    campo_autor.grid(row=5, column=0, pady=(0, 10))
 
-    campo_paginas = tk.Entry(janela, width=35, font=("Arial", 12))
-    campo_paginas.pack(pady=(0, 10))
+    # lançamento
+    lancamento_livro = tk.Label(frame_dados, text="Lançamento:")
+    lancamento_livro.grid(row=6, column=0, sticky="w")
 
-    tk.Label(janela, text="Nota:").pack(anchor="w")
+    campo_lancamento = tk.Entry(frame_dados, width=35, font=("Arial", 12))
+    campo_lancamento.grid(row=7, column=0, pady=(0, 10))
 
-    campo_nota = tk.Entry(janela, width=35, font=("Arial", 12))
-    campo_nota.pack(pady=(0, 10))
+    # paginas
+    paginas_livro = tk.Label(frame_dados, text="Páginas:")
+    paginas_livro.grid(row=8, column=0, sticky="w")
 
-    tk.Label(janela, text="Número do Livro:").pack(anchor="w")
+    campo_paginas = tk.Entry(frame_dados, width=35, font=("Arial", 12))
+    campo_paginas.grid(row=9, column=0, pady=(0, 10))
 
-    campo_numlivro = tk.Entry(janela, width=35, font=("Arial", 12))
-    campo_numlivro.pack(pady=(0, 10))
+    # nota
+    nota_livro = tk.Label(frame_dados, text="Nota:")
+    nota_livro.grid(row=10, column=0, sticky="w")
 
-    tk.Label(janela, text="Lido:").pack(anchor="w")
+    campo_nota = tk.Entry(frame_dados, width=35, font=("Arial", 12))
+    campo_nota.grid(row=11, column=0, pady=(0, 10))
 
-    campo_lido = ttk.Combobox(janela, values=["Sim", "Não"], state="readonly", width=50)
+    #numero de livros
+    num_livro = tk.Label(frame_dados, text="Número do Livro:")
+    num_livro.grid(row=12, column=0, sticky="w")
+
+    campo_numlivro = tk.Entry(frame_dados, width=35, font=("Arial", 12))
+    campo_numlivro.grid(row=13, column=0, pady=(0, 10))
+
+    # lido
+    lido_livro = tk.Label(frame_dados, text="Lido:")
+    lido_livro.grid(row=14, column=0, sticky="w")
+
+    campo_lido = ttk.Combobox(frame_dados, values=["Sim", "Não"], state="readonly", width=50)
     campo_lido.set("")
-    campo_lido.pack(pady=(0, 10))
+    campo_lido.grid(row=15, column=0, pady=(0, 10), sticky="w")
 
-    tk.Label(janela, text="Tenho:").pack(anchor="w")
+    # tenho
+    tenho_livro = tk.Label(frame_dados, text="Tenho:")
+    tenho_livro.grid(row=16, column=0, sticky="w")
 
-    campo_tenho = ttk.Combobox(janela, values=["Sim", "Não"], state="readonly", width=50)
+    campo_tenho = ttk.Combobox(frame_dados, values=["Sim", "Não"], state="readonly", width=50)
     campo_tenho.set("")
-    campo_tenho.pack(pady=(0, 10))
+    campo_tenho.grid(row=17, column=0, pady=(0, 10), sticky="w")
 
+    titulo_lista = tk.Label(frame_lista, text="Lista de Livros:", font=("Arial", 10))
+    titulo_lista.grid(row=0, column=0, sticky="w", pady=(0,10))
 
-    lista_livros = ttk.Treeview(janela, columns=("titulo", "genero", "autor", "lancamento", "paginas", "nota", "lido", "numero_de_livros", "tenho"), displaycolumns=("titulo", "genero", "autor"), show="headings", height=12)
+    lista_livros = ttk.Treeview(frame_lista, columns=("titulo", "genero", "autor", "lancamento", "paginas", "nota", "lido", "numero_de_livros", "tenho"), displaycolumns=("titulo", "genero", "autor"), show="headings", height=12)
 
     lista_livros.heading("titulo", text="Título")
     lista_livros.heading("genero", text="Gênero")
     lista_livros.heading("autor", text="Autor")
 
-    lista_livros.column("titulo", width=80)
-    lista_livros.column("genero", width=30)
-    lista_livros.column("autor", width=40)
+    lista_livros.column("titulo", width=200)
+    lista_livros.column("genero", width=200)
+    lista_livros.column("autor", width=200)
 
-    lista_livros.pack()
+    lista_livros.grid(row=1, column=0)
 
 
     def adicionar():
@@ -93,11 +124,13 @@ def abrir_tela_adicionar(janela_principal):
 
         if not selecionar:
             messagebox.showwarning("Aviso", "Selecione um livro para ser apagado!")
+        else:
+            messagebox.showinfo("Sucesso!", "Livro excluído com sucesso!")
 
         lista_livros.delete(*selecionar)
 
-    botao_adicionar = ttk.Button(janela,text="Adicionar", width=20, command=adicionar)
-    botao_adicionar.pack(pady=10)
+    botao_adicionar = ttk.Button(frame_dados, text="Adicionar", width=20, command=adicionar)
+    botao_adicionar.grid(row=18, column=0, pady=10)
 
-    botao_apagar = tk.Button(janela, text="Apagar", width=20, command=apagar_livro)
-    botao_apagar.pack(pady=15)
+    botao_apagar = tk.Button(frame_lista, text="Apagar", width=20, command=apagar_livro)
+    botao_apagar.grid(row=2, column=0, pady=20)

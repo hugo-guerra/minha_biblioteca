@@ -10,9 +10,10 @@ def abrir_tela_autores(janela):
 
     titulo = tk.Label(tela, text="Cadastramento de Autores", font=("Arial", 15))
     titulo.pack()
-
+    
     frame_dados = tk.Frame(tela, padx=30, pady=20)
     frame_dados.pack(side="left", expand=True)
+
 
     nome_autor = tk.Label(frame_dados,text="Nome:")
     nome_autor.grid(row=0, column=0, sticky="w")
@@ -46,12 +47,12 @@ def abrir_tela_autores(janela):
     lista_autores.heading("nascionalidade", text="Nascionalidade")
     lista_autores.heading("nascimento", text="Nascimento")
 
-    lista_autores.column("nome", width=180)
-    lista_autores.column("nascionalidade", width=150)
-    lista_autores.column("nascimento", width=150)
+    lista_autores.column("nome", width=200)
+    lista_autores.column("nascionalidade", width=200)
+    lista_autores.column("nascimento", width=200)
 
     lista_autores.pack()
-    
+
 
     def adicionar():
         nome1 = nome.get().strip()
@@ -68,8 +69,10 @@ def abrir_tela_autores(janela):
 
         if not selecionado:
             messagebox.showwarning("Aviso", "Selecione um autor para apagar!")
+        else:
+            messagebox.showinfo("Sucesso!", "Autor excluído com sucesso!")
 
-        lista_autores.delete(selecionado)
+        lista_autores.delete(*selecionado)
 
     botao_adicionar = tk.Button(frame_dados, text="Adicionar", width=20, command=adicionar)
     botao_adicionar.grid(row=6, column=0, pady=20)
