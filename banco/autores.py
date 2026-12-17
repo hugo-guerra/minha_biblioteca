@@ -26,3 +26,19 @@ def cadastro_autores(nome, nacionalidade, data_nascimento):
 
     conexao.commit()
     conexao.close()
+
+def atualizar_autores(id_autor, nome, nacionalidade, data_nascimento):
+    conexao = conectar()
+
+    cursor = conexao.cursor()
+
+    cursor.execute("""
+        UPDATE autores
+        SET nome = ?,
+            nacionalidade = ?,
+            data_nascimento = ?,
+        WHERE id = ?
+    """, (nome, nacionalidade,data_nascimento, id_autor))
+
+    conexao.commit()
+    conexao.close()
