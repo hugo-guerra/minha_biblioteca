@@ -1,0 +1,28 @@
+from banco.conexao import conectar
+
+def listar_autores():
+    conexao = conectar()
+
+    cursor = conexao.cursor()
+
+    cursor.execute("SELECT * FROM autores")
+
+    autores = cursor.fetchall()
+
+    conexao.close()
+
+    return autores
+
+def cadastro_autores(nome, nacionalidade, data_nascimento):
+    conexao = conectar()
+
+    cursor = conexao.cursor()
+
+    cursor.execute("""
+        INSERT INTO autores
+        (nome, nacionalidade, data_nascimento)
+        VALUES (?, ?, ?)
+    """, (nome, nacionalidade, data_nascimento))
+
+    conexao.commit()
+    conexao.close()
