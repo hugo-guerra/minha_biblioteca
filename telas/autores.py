@@ -54,6 +54,8 @@ def abrir_tela_autores(janela):
 
     lista_autores.pack()
 
+    def carregar_autores():
+        
 
     def adicionar():
         nome1 = nome.get().strip()

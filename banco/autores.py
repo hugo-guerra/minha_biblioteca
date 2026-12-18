@@ -40,6 +40,15 @@ def atualizar_autores(id_autor, nome, nacionalidade, data_nascimento):
         WHERE id = ?
     """, (nome, nacionalidade,data_nascimento, id_autor))
 
+def excluir_autor(id_autor):
+    conexao = conectar()
+    cursor = conexao.cursor()
+
+    cursor.execute("""
+        DELETE FROM autores
+        WHERE id = ?
+    """, (id_autor))
+
     conexao.commit()
     print(cursor.rowcount)
     conexao.close()
