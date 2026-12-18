@@ -36,9 +36,10 @@ def atualizar_autores(id_autor, nome, nacionalidade, data_nascimento):
         UPDATE autores
         SET nome = ?,
             nacionalidade = ?,
-            data_nascimento = ?,
+            data_nascimento = ?
         WHERE id = ?
     """, (nome, nacionalidade,data_nascimento, id_autor))
 
     conexao.commit()
+    print(cursor.rowcount)
     conexao.close()

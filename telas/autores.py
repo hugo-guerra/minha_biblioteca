@@ -1,5 +1,6 @@
 import tkinter as tk
 from tkinter import ttk, messagebox
+from banco.autores import (listar_autores, cadastro_autores, atualizar_autores)
 
 def abrir_tela_autores(janela):
     tela = tk.Toplevel(janela)
