@@ -88,7 +88,7 @@ def abrir_tela_autores(janela):
 
         id_autor = selecionado[0]
 
-        confirmar = messagebox.askyesno("Confirmar exclusão", "Tem certeza de que deseja excluir este autor?")
+        confirmar = messagebox.askyesno("Confirmar exclusão", "Tem certeza de que deseja excluir este autor(a)?")
 
         if confirmar:
             excluir_autor(id_autor)
