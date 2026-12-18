@@ -1,6 +1,6 @@
 import tkinter as tk
 from tkinter import ttk, messagebox
-from banco.autores import (listar_autores, cadastro_autores, atualizar_autores)
+from banco.autores import (listar_autores, cadastro_autores, atualizar_autores, excluir_autor)
 
 def abrir_tela_autores(janela):
     tela = tk.Toplevel(janela)
@@ -55,7 +55,11 @@ def abrir_tela_autores(janela):
     lista_autores.pack()
 
     def carregar_autores():
-        
+        lista_autores.delete(*lista_autores.get_children())
+        autores = listar_autores()
+
+        for autor in autores:
+            lista_autores.insert("", "end", iid=autor[0], values=(autor[1], autor[2], autor[3]))
 
     def adicionar():
         nome1 = nome.get().strip()
@@ -72,7 +76,16 @@ def abrir_tela_autores(janela):
 
         if not selecionado:
             messagebox.showwarning("Aviso", "Selecione um autor para apagar!")
-        else:
+            return
+
+        id_autor = selecionado[0]
+
+        confirmar = messagebox.askyesno("Confirmar exclusão", "Tem certeza de que deseja excluir este autor?")
+
+        if confirmar:
+            excluir_autor(id_autor)
+            carregar_autores()
+
             messagebox.showinfo("Sucesso!", "Autor excluído com sucesso!")
 
         lista_autores.delete(*selecionado)
