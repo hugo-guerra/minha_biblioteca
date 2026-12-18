@@ -68,8 +68,16 @@ def abrir_tela_autores(janela):
 
         if not all([nome1, nascionalidade1, nascimento1]):
             messagebox.showerror("Tem alguma coisa errada!", "Preencha todos os campos!")
-        else:
-            messagebox.showinfo("Sucesso!", "Autor cadastrado com sucesso!")
+            return
+
+        cadastro_autores(nome1, nascionalidade1, nascimento1)
+        carregar_autores()
+
+        nome.delete(0, tk.END)
+        nacionalidade.delete(0, tk.END)
+        nascimento.delete(0, tk.END)
+
+        messagebox.showinfo("Sucesso!", "Autor cadastrado com sucesso!")
 
     def apagar_autor():
         selecionado = lista_autores.selection()
@@ -88,10 +96,10 @@ def abrir_tela_autores(janela):
 
             messagebox.showinfo("Sucesso!", "Autor excluído com sucesso!")
 
-        lista_autores.delete(*selecionado)
-
     botao_adicionar = tk.Button(frame_dados, text="Adicionar", width=20, command=adicionar)
     botao_adicionar.grid(row=6, column=0, pady=20)
 
     botao_apagar = tk.Button(frame_lista, text="Apagar", width=20, command=apagar_autor)
     botao_apagar.pack(pady=33)
+
+    carregar_autores()

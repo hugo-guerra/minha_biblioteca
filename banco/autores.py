@@ -20,7 +20,7 @@ def cadastro_autores(nome, nacionalidade, data_nascimento):
 
     cursor.execute("""
         INSERT INTO autores
-        (nome, nacionalidade, data_nascimento)
+        (nome, nacionalidade, data_nasc)
         VALUES (?, ?, ?)
     """, (nome, nacionalidade, data_nascimento))
 
@@ -36,9 +36,12 @@ def atualizar_autores(id_autor, nome, nacionalidade, data_nascimento):
         UPDATE autores
         SET nome = ?,
             nacionalidade = ?,
-            data_nascimento = ?
+            data_nasc = ?
         WHERE id = ?
     """, (nome, nacionalidade,data_nascimento, id_autor))
+
+    conexao.commit()
+    conexao.close()
 
 def excluir_autor(id_autor):
     conexao = conectar()
@@ -47,7 +50,7 @@ def excluir_autor(id_autor):
     cursor.execute("""
         DELETE FROM autores
         WHERE id = ?
-    """, (id_autor))
+    """, (id_autor,))
 
     conexao.commit()
     print(cursor.rowcount)
