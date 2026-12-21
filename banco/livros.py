@@ -30,3 +30,15 @@ def cadastro_livros(titulo, genero, lancamento, paginas, numero_de_livro, nota, 
 
     conexao.commit()
     conexao.close()
+
+def excluir_livro(id_livro):
+    conexao = conectar()
+    cursor = conexao.cursor()
+
+    cursor.execute("""
+        DELETE FROM livros
+        WHERE id = ?
+    """, (id_livro,))
+
+    conexao.commit()
+    conexao.close()
