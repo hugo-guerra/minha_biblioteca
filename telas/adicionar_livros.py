@@ -112,7 +112,7 @@ def abrir_tela_adicionar(janela_principal):
         genero = campo_genero.get().strip()
         autor = campo_autor.get().strip()
 
-        autor_id = next((autor["id"] for autor in autores if autor["nome"] == campo_autor.get()), None)
+        autor_id = next((a["id"] for a in autores if a["nome"] == autor), None)
 
         lancamento = campo_lancamento.get().strip()
         paginas = campo_paginas.get().strip()
