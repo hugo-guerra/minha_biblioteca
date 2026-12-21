@@ -128,8 +128,11 @@ def abrir_tela_adicionar(janela_principal):
         if autor_id is None:
             messagebox.showwarning("Aviso", "Selecione um autor cadastrado!")
             return
-        
-        paginas = int(paginas)
+        try:
+            paginas = int(paginas)
+        except ValueError:
+            messagebox.showerror("Aviso!", "Valor de páginas incorreto, Adicione somente valores inteiros (Ex.: 100)")
+            return
 
         lido = True if lido == "Sim" else False
         tenho = True if tenho == "Sim" else False
