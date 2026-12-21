@@ -1,5 +1,7 @@
 import tkinter as tk
 from tkinter import ttk, messagebox
+from banco.autores import listar_autores
+from banco.livros import (listar_livros, cadastro_livros, atualizar_livros, excluir_livro)
 
 def abrir_tela_adicionar(janela_principal):
     janela = tk.Toplevel(janela_principal)
