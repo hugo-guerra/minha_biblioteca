@@ -2,6 +2,7 @@ import tkinter as tk
 from tkinter import ttk
 from telas.adicionar_livros import abrir_tela_adicionar
 from telas.autores import abrir_tela_autores
+from banco.livros import listar_livros
 
 def abrir_tela_livros(janela_principal):
 
@@ -41,6 +42,37 @@ def abrir_tela_livros(janela_principal):
     tabela.column("tenho", width=20, anchor="center")
 
     tabela.pack(fill="x")
+
+    contador_tenho = tk.Label(titulo_principal, text="Livros que tenho: 0", font=("Arial", 12))
+    contador_tenho.pack(anchor="e")
+
+    contador_nao_tenho = tk.Label(titulo_principal, text="Livro que não tenho: 0", font=("Arial", 12))
+    contador_nao_tenho.pack(anchor="e")
+
+    def atualizar_tabela():
+        quantidade_tenho = 0
+        quantidade_nao_tenho = 0
+
+        for item in tabela.get_children():
+            tabela.delete(item)
+
+        livros = listar_livros()
+
+        for livro in livros:
+            lido = "Sim" if livro["lido"] == 1 else "Não"
+            tenho = "Sim" if livro["tenho"] == 1 else "Não"
+
+            if livro["tenho"] == 1:
+                quantidade_tenho += 1
+            else:
+                quantidade_nao_tenho += 1
+
+            tabela.insert("", "end", values=(livro["titulo"], livro["genero"], livro["nome"], livro["lancamento"], livro["paginas"], livro["nota"], lido, livro["n_de_livros"], tenho))
+
+        contador_tenho.config(text=f"Livros que tenho: {quantidade_tenho}")
+        contador_nao_tenho.config(text=f"Livros que não tenho: {quantidade_nao_tenho}")
+
+    atualizar_tabela()
 
     botoes = tk.Frame(titulo_principal)
 
