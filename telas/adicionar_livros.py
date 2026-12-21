@@ -2,6 +2,7 @@ import tkinter as tk
 from tkinter import ttk, messagebox
 from banco.autores import listar_autores
 from banco.livros import (listar_livros, cadastro_livros, atualizar_livros, excluir_livro)
+TITULO_SUCESSO = "Sucesso!"
 
 def criar_campos(frame_dados, autores):
     # titulo
@@ -99,7 +100,7 @@ def atualizar_lista(lista_livros):
     for livro in livros:
         lista_livros.insert("", "end", iid=str(livro["id"]), values=(livro["titulo"], livro["genero"], livro["nome"]))
 
-def adicionar(campos, autores, lista_livros, atualizar_principal):
+def obter_dados_livros(campos, autores):
 
     (campo_titulo, campo_genero, campo_autor, campo_lancamento, campo_paginas, campo_nota, campo_numlivro, campo_lido, campo_tenho) = campos
 
@@ -126,17 +127,29 @@ def adicionar(campos, autores, lista_livros, atualizar_principal):
         paginas = int(paginas)
     except ValueError:
         messagebox.showerror("Aviso!", "Valor de páginas incorreto, Adicione somente valores inteiros (Ex.: 100)")
-        return
+        return None
 
     lido = True if lido == "Sim" else False
     tenho = True if tenho == "Sim" else False
 
-    cadastro_livros(titulo, genero, lancamento, paginas, numero_de_livros, nota, tenho, lido, autor_id)
+    return (titulo, genero, lancamento, paginas, numero_de_livros, nota, tenho, lido, autor_id)
+
+def adicionar(campos, autores, lista_livros, atualizar_principal, limpar_campos):
+    dados = obter_dados_livros(campos, autores)
+
+    if dados is None:
+        return
+
+    cadastro_livros(*dados)
+
     atualizar_lista(lista_livros)
     atualizar_principal()
-    messagebox.showinfo("Sucesso!", "Livro adicionado com sucesso!")
 
-def apagar_livro(lista_livros):
+    limpar_campos()
+
+    messagebox.showinfo(TITULO_SUCESSO, "Livro adicionado com sucesso!")
+
+def apagar_livro(lista_livros, atualizar_principal, limpar_campos):
     selecionar = lista_livros.selection()
 
     if not selecionar:
@@ -152,8 +165,10 @@ def apagar_livro(lista_livros):
 
     excluir_livro(livro_id)
     atualizar_lista(lista_livros)
+    atualizar_principal()
+    limpar_campos()
 
-    messagebox.showinfo("Sucesso!", "Livro excluído com sucesso!")
+    messagebox.showinfo(TITULO_SUCESSO, "Livro excluído com sucesso!")
 
 def abrir_tela_adicionar(janela_principal, atualizar_principal):
     janela = tk.Toplevel(janela_principal)
@@ -175,15 +190,37 @@ def abrir_tela_adicionar(janela_principal, atualizar_principal):
 
     # frame lista
     frame_lista = ttk.Frame(frame_conteudo)
-    frame_lista.grid(row=0, column=1, padx=50, pady=20, sticky="n")
+    frame_lista.grid(row=0, column=1, padx=30, pady=30, sticky="n")
 
     autores = listar_autores()
 
     campos = criar_campos(frame_dados, autores)
 
+    (campo_titulo, campo_genero, campo_autor, campo_lancamento, campo_paginas, campo_nota, campo_numlivro, campo_lido, campo_tenho) = campos
+
     lista_livros = criar_lista(frame_lista)
 
     atualizar_lista(lista_livros)
+
+    def limpar_campo():
+        nonlocal id_livro_selecionado
+
+        id_livro_selecionado = None
+
+        campo_titulo.delete(0, tk.END)
+        campo_genero.delete(0, tk.END)
+        campo_autor.set("")
+        campo_lancamento.delete(0, tk.END)
+        campo_paginas.delete(0, tk.END)
+        campo_nota.delete(0, tk.END)
+        campo_numlivro.delete(0, tk.END)
+        campo_lido.set("")
+        campo_tenho.set("")
+
+        selecionar = lista_livros.selection()
+
+        if selecionar:
+            lista_livros.selection_remove(*selecionar)
 
     def carregar_livros(event):
         nonlocal id_livro_selecionado
@@ -225,8 +262,34 @@ def abrir_tela_adicionar(janela_principal, atualizar_principal):
 
         campo_tenho.set("Sim" if livro["tenho"] else "Não")
 
-    botao_adicionar = ttk.Button(frame_dados, text="Adicionar", width=20, command=lambda: adicionar(campos, autores, lista_livros, atualizar_principal))
-    botao_adicionar.grid(row=18, column=0, pady=10)
+    lista_livros.bind("<Double-1>", carregar_livros)
 
-    botao_apagar = tk.Button(frame_lista, text="Apagar", width=20, command=lambda: apagar_livro(lista_livros))
+    def atualizar():
+        nonlocal id_livro_selecionado
+
+        if id_livro_selecionado is None:
+            messagebox.showwarning("Aviso", "Selecione uma livro para atualizar!")
+            return
+
+        dados = obter_dados_livros(campos, autores)
+
+        if dados is None:
+            return
+
+        atualizar_livros(id_livro_selecionado, *dados)
+            
+        atualizar_lista(lista_livros)
+        atualizar_principal()
+
+        limpar_campo()
+
+        messagebox.showinfo(TITULO_SUCESSO, "Livro atualizado com sucesso!")
+    
+    botao_adicionar = ttk.Button(frame_dados, text="Adicionar", width=20, command=lambda: adicionar(campos, autores, lista_livros, atualizar_principal, limpar_campo))
+    botao_adicionar.grid(row=18, column=0, pady=0)
+
+    botao_atualizar = ttk.Button(frame_dados, text="Atualizar", width=20, command=atualizar)
+    botao_atualizar.grid(row=20, column=0, pady=0)
+
+    botao_apagar = tk.Button(frame_lista, text="Apagar", width=20, command=lambda: apagar_livro(lista_livros, atualizar_principal, limpar_campo))
     botao_apagar.grid(row=2, column=0, pady=20)
