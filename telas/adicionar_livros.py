@@ -99,7 +99,7 @@ def atualizar_lista(lista_livros):
     for livro in livros:
         lista_livros.insert("", "end", iid=str(livro["id"]), values=(livro["titulo"], livro["genero"], livro["nome"]))
 
-def adicionar(campos, autores, lista_livros):
+def adicionar(campos, autores, lista_livros, atualizar_principal):
 
     (campo_titulo, campo_genero, campo_autor, campo_lancamento, campo_paginas, campo_nota, campo_numlivro, campo_lido, campo_tenho) = campos
 
@@ -133,6 +133,7 @@ def adicionar(campos, autores, lista_livros):
 
     cadastro_livros(titulo, genero, lancamento, paginas, numero_de_livros, nota, tenho, lido, autor_id)
     atualizar_lista(lista_livros)
+    atualizar_principal()
     messagebox.showinfo("Sucesso!", "Livro adicionado com sucesso!")
 
 def apagar_livro(lista_livros):
@@ -154,7 +155,7 @@ def apagar_livro(lista_livros):
 
     messagebox.showinfo("Sucesso!", "Livro excluído com sucesso!")
 
-def abrir_tela_adicionar(janela_principal):
+def abrir_tela_adicionar(janela_principal, atualizar_principal):
     janela = tk.Toplevel(janela_principal)
     janela.title("Adicionar um Livro")
     janela.geometry("1200x600")
@@ -183,7 +184,7 @@ def abrir_tela_adicionar(janela_principal):
 
     atualizar_lista(lista_livros)
 
-    botao_adicionar = ttk.Button(frame_dados, text="Adicionar", width=20, command=lambda: adicionar(campos, autores, lista_livros))
+    botao_adicionar = ttk.Button(frame_dados, text="Adicionar", width=20, command=lambda: adicionar(campos, autores, lista_livros, atualizar_principal))
     botao_adicionar.grid(row=18, column=0, pady=10)
 
     botao_apagar = tk.Button(frame_lista, text="Apagar", width=20, command=lambda: apagar_livro(lista_livros))

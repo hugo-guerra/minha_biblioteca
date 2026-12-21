@@ -78,7 +78,7 @@ def abrir_tela_livros(janela_principal):
 
     botoes.pack(fill="x", side="bottom", pady=20)
 
-    botao_adicionar = ttk.Button(botoes, text="Cadastrar Livros", width=25, command=lambda: abrir_tela_adicionar(janela_principal))
+    botao_adicionar = ttk.Button(botoes, text="Cadastrar Livros", width=25, command=lambda: abrir_tela_adicionar(janela_principal, atualizar_tabela))
     botao_adicionar.pack(side="left")
 
     botao_autores = ttk.Button(botoes, text="Cadastrar Autores", width=25, command=lambda: abrir_tela_autores(janela_principal))
