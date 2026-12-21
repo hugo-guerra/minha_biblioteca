@@ -157,6 +157,7 @@ def apagar_livro(lista_livros):
 
 def abrir_tela_adicionar(janela_principal, atualizar_principal):
     janela = tk.Toplevel(janela_principal)
+    id_livro_selecionado = None
     janela.title("Adicionar um Livro")
     janela.geometry("1200x600")
     janela.minsize(1200, 600)
@@ -183,6 +184,46 @@ def abrir_tela_adicionar(janela_principal, atualizar_principal):
     lista_livros = criar_lista(frame_lista)
 
     atualizar_lista(lista_livros)
+
+    def carregar_livros(event):
+        nonlocal id_livro_selecionado
+        selecionar = lista_livros.selection()
+
+        if not selecionar:
+            return
+
+        id_livro_selecionado = int(selecionar[0])
+
+        livros = listar_livros()
+
+        livro = next((l for l in livros if l ["id"] == id_livro_selecionado), None)
+
+        if livro is None:
+            return
+
+        campo_titulo.delete(0, tk.END)
+        campo_titulo.insert(0, livro["titulo"])
+
+        campo_genero.delete(0, tk.END)
+        campo_genero.insert(0, livro["genero"])
+
+        campo_autor.set(livro["nome"])
+
+        campo_lancamento.delete(0, tk.END)
+        campo_lancamento.insert(0, livro["lancamento"])
+
+        campo_paginas.delete(0, tk.END)
+        campo_paginas.insert(0, livro["paginas"])
+
+        campo_nota.delete(0, tk.END)
+        campo_nota.insert(0, livro["nota"])
+
+        campo_numlivro.delete(0, tk.END)
+        campo_numlivro.insert(0, livro["n_de_livros"])
+
+        campo_lido.set("Sim" if livro["lido"] else "Não")
+
+        campo_tenho.set("Sim" if livro["tenho"] else "Não")
 
     botao_adicionar = ttk.Button(frame_dados, text="Adicionar", width=20, command=lambda: adicionar(campos, autores, lista_livros, atualizar_principal))
     botao_adicionar.grid(row=18, column=0, pady=10)
