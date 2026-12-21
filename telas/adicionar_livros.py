@@ -3,27 +3,7 @@ from tkinter import ttk, messagebox
 from banco.autores import listar_autores
 from banco.livros import (listar_livros, cadastro_livros, atualizar_livros, excluir_livro)
 
-def abrir_tela_adicionar(janela_principal):
-    janela = tk.Toplevel(janela_principal)
-    janela.title("Adicionar um Livro")
-    janela.geometry("1200x600")
-    janela.minsize(1200, 600)
-    janela.resizable(False, False)
-
-    titulo = tk.Label(janela, text="Cadastramento de Livros", font=("Arial, 15"))
-    titulo.pack()
-
-    frame_conteudo = ttk.Frame(janela)
-    frame_conteudo.pack(fill="both", expand=True)
-
-    # frame dados
-    frame_dados = ttk.Frame(frame_conteudo)
-    frame_dados.grid(row=0, column=0, padx=50, pady=20, sticky="n")
-
-    # frame lista
-    frame_lista = ttk.Frame(frame_conteudo)
-    frame_lista.grid(row=0, column=1, padx=50, pady=20, sticky="n")
-
+def criar_campos(frame_dados, autores):
     # titulo
     titulo_livro = tk.Label(frame_dados, text="Título:")
     titulo_livro.grid(row=0, column=0, sticky="w")
@@ -42,7 +22,6 @@ def abrir_tela_adicionar(janela_principal):
     autor_livro = tk.Label(frame_dados, text="Autor:")
     autor_livro.grid(row=4, column=0, sticky="w")
 
-    autores = listar_autores()
     nomes_autores = [autor["nome"] for autor in autores]
     campo_autor = ttk.Combobox(frame_dados, values=nomes_autores, state="readonly", width=50)
     campo_autor.grid(row=5, column=0, pady=(0, 10))
@@ -91,6 +70,9 @@ def abrir_tela_adicionar(janela_principal):
     campo_tenho.set("")
     campo_tenho.grid(row=17, column=0, pady=(0, 10), sticky="w")
 
+    return (campo_titulo, campo_genero, campo_autor, campo_lancamento, campo_paginas, campo_nota, campo_numlivro, campo_lido, campo_tenho)
+
+def criar_lista(frame_lista):
     titulo_lista = tk.Label(frame_lista, text="Lista de Livros:", font=("Arial", 10))
     titulo_lista.grid(row=0, column=0, sticky="w", pady=(0,10))
 
@@ -106,53 +88,103 @@ def abrir_tela_adicionar(janela_principal):
 
     lista_livros.grid(row=1, column=0)
 
+    return lista_livros
 
-    def adicionar():
-        titulo = campo_titulo.get().strip()
-        genero = campo_genero.get().strip()
-        autor = campo_autor.get().strip()
+def atualizar_lista(lista_livros):
+    for item in lista_livros.get_children():
+        lista_livros.delete(item)
 
-        autor_id = next((a["id"] for a in autores if a["nome"] == autor), None)
+    livros = listar_livros()
 
-        lancamento = campo_lancamento.get().strip()
-        paginas = campo_paginas.get().strip()
-        nota = campo_nota.get().strip()
-        lido = campo_lido.get().strip()
-        numero_de_livros = campo_numlivro.get().strip()
-        tenho = campo_tenho.get().strip()
+    for livro in livros:
+        lista_livros.insert("", "end", iid=str(livro["id"]), values=(livro["titulo"], livro["genero"], livro["nome"]))
 
-        if not all([titulo, genero, autor, lancamento, paginas, nota, lido, numero_de_livros, tenho]):
-            messagebox.showwarning("Tem alguma coisa errado!", "Preencha todos os campos!")
-            return
+def adicionar(campos, autores, lista_livros):
 
-        if autor_id is None:
-            messagebox.showwarning("Aviso", "Selecione um autor cadastrado!")
-            return
-        try:
-            paginas = int(paginas)
-        except ValueError:
-            messagebox.showerror("Aviso!", "Valor de páginas incorreto, Adicione somente valores inteiros (Ex.: 100)")
-            return
+    (campo_titulo, campo_genero, campo_autor, campo_lancamento, campo_paginas, campo_nota, campo_numlivro, campo_lido, campo_tenho) = campos
 
-        lido = True if lido == "Sim" else False
-        tenho = True if tenho == "Sim" else False
+    titulo = campo_titulo.get().strip()
+    genero = campo_genero.get().strip()
+    autor = campo_autor.get().strip()
+    lancamento = campo_lancamento.get().strip()
+    paginas = campo_paginas.get().strip()
+    nota = campo_nota.get().strip()
+    lido = campo_lido.get().strip()
+    numero_de_livros = campo_numlivro.get().strip()
+    tenho = campo_tenho.get().strip()
 
-        cadastro_livros(titulo, genero, lancamento, paginas, numero_de_livros, nota, tenho, lido, autor_id)
-        messagebox.showinfo("Sucesso!", "Livro adicionado com sucesso!")
+    if not all([titulo, genero, autor, lancamento, paginas, nota, lido, numero_de_livros, tenho]):
+        messagebox.showwarning("Tem alguma coisa errado!", "Preencha todos os campos!")
+        return
 
-    def apagar_livro():
-        selecionar = lista_livros.selection()
+    autor_id = next((a["id"] for a in autores if a["nome"] == autor), None)
 
-        if not selecionar:
-            messagebox.showwarning("Aviso", "Selecione um livro para ser apagado!")
-        else:
-            messagebox.showinfo("Sucesso!", "Livro excluído com sucesso!")
-            return
+    if autor_id is None:
+        messagebox.showwarning("Aviso", "Selecione um autor cadastrado!")
+        return
+    try:
+        paginas = int(paginas)
+    except ValueError:
+        messagebox.showerror("Aviso!", "Valor de páginas incorreto, Adicione somente valores inteiros (Ex.: 100)")
+        return
 
-        lista_livros.delete(*selecionar)
+    lido = True if lido == "Sim" else False
+    tenho = True if tenho == "Sim" else False
 
-    botao_adicionar = ttk.Button(frame_dados, text="Adicionar", width=20, command=adicionar)
+    cadastro_livros(titulo, genero, lancamento, paginas, numero_de_livros, nota, tenho, lido, autor_id)
+    atualizar_lista(lista_livros)
+    messagebox.showinfo("Sucesso!", "Livro adicionado com sucesso!")
+
+def apagar_livro(lista_livros):
+    selecionar = lista_livros.selection()
+
+    if not selecionar:
+        messagebox.showwarning("Aviso", "Selecione um livro para ser apagado!")
+        return
+
+    livro_id = int(selecionar[0])
+
+    confirmar = messagebox.askyesno("Confirmar exclusão", "Tem certeza de que deseja excluir este livro?")
+
+    if not confirmar:
+        return
+
+    excluir_livro(livro_id)
+    atualizar_lista(lista_livros)
+
+    messagebox.showinfo("Sucesso!", "Livro excluído com sucesso!")
+
+def abrir_tela_adicionar(janela_principal):
+    janela = tk.Toplevel(janela_principal)
+    janela.title("Adicionar um Livro")
+    janela.geometry("1200x600")
+    janela.minsize(1200, 600)
+    janela.resizable(False, False)
+
+    titulo = tk.Label(janela, text="Cadastramento de Livros", font=("Arial", 15))
+    titulo.pack()
+
+    frame_conteudo = ttk.Frame(janela)
+    frame_conteudo.pack(fill="both", expand=True)
+
+    # frame dados
+    frame_dados = ttk.Frame(frame_conteudo)
+    frame_dados.grid(row=0, column=0, padx=50, pady=20, sticky="n")
+
+    # frame lista
+    frame_lista = ttk.Frame(frame_conteudo)
+    frame_lista.grid(row=0, column=1, padx=50, pady=20, sticky="n")
+
+    autores = listar_autores()
+
+    campos = criar_campos(frame_dados, autores)
+
+    lista_livros = criar_lista(frame_lista)
+
+    atualizar_lista(lista_livros)
+
+    botao_adicionar = ttk.Button(frame_dados, text="Adicionar", width=20, command=lambda: adicionar(campos, autores, lista_livros))
     botao_adicionar.grid(row=18, column=0, pady=10)
 
-    botao_apagar = tk.Button(frame_lista, text="Apagar", width=20, command=apagar_livro)
+    botao_apagar = tk.Button(frame_lista, text="Apagar", width=20, command=lambda: apagar_livro(lista_livros))
     botao_apagar.grid(row=2, column=0, pady=20)
