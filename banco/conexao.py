@@ -10,4 +10,6 @@ def conectar():
 
     conexao.execute("PRAGMA foreign_keys = ON")
 
+    conexao.row_factory = sqlite3.Row
+
     return conexao

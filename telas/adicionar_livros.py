@@ -42,7 +42,9 @@ def abrir_tela_adicionar(janela_principal):
     autor_livro = tk.Label(frame_dados, text="Autor:")
     autor_livro.grid(row=4, column=0, sticky="w")
 
-    campo_autor = tk.Entry(frame_dados, width=35, font=("Arial", 12))
+    autores = listar_autores()
+    nomes_autores = [autor["nome"] for autor in autores]
+    campo_autor = ttk.Combobox(frame_dados, values=nomes_autores, state="readonly", width=50)
     campo_autor.grid(row=5, column=0, pady=(0, 10))
 
     # lançamento
