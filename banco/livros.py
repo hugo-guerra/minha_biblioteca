@@ -31,6 +31,28 @@ def cadastro_livros(titulo, genero, lancamento, paginas, numero_de_livro, nota, 
     conexao.commit()
     conexao.close()
 
+def atualizar_livros(id_livros, titulo, genero, lancamento, paginas, numero_de_livro, nota, tenho, lido, autor_id):
+    conexao = conectar()
+
+    cursor = conexao.cursor()
+
+    cursor.execute("""
+        UPDATE livros
+        SET titulo = ?,
+            genero = ?,
+            lancamento = ?,
+            paginas = ?,
+            n_de_livros = ?,
+            nota = ?,
+            tenho = ?,
+            lido = ?,
+            autor_id = ?
+        WHERE id = ?
+    """, (titulo, genero, lancamento, paginas, numero_de_livro, nota, tenho, lido, autor_id, id_livros))
+
+    conexao.commit()
+    conexao.close()
+
 def excluir_livro(id_livro):
     conexao = conectar()
     cursor = conexao.cursor()
