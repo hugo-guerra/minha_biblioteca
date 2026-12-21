@@ -1,5 +1,22 @@
 from banco.conexao import conectar
 
+def listar_livros():
+    conexao = conectar()
+
+    cursor = conexao.cursor()
+
+    cursor.execute("""
+        SELECT livros.*, autores.nome
+        FROM livros
+        JOIN autores ON livros.autor_id = autores.id
+    """)
+
+    livros = cursor.fetchall()
+
+    conexao.close()
+
+    return livros
+
 def cadastro_livros(titulo, genero, lancamento, paginas, numero_de_livro, nota, tenho, lido, autor_id):
     conexao = conectar()
 
