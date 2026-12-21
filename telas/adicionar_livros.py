@@ -111,6 +111,9 @@ def abrir_tela_adicionar(janela_principal):
         titulo = campo_titulo.get().strip()
         genero = campo_genero.get().strip()
         autor = campo_autor.get().strip()
+
+        autor_id = next((autor["id"] for autor in autores if autor["nome"] == campo_autor.get()), None)
+
         lancamento = campo_lancamento.get().strip()
         paginas = campo_paginas.get().strip()
         nota = campo_nota.get().strip()
@@ -120,8 +123,19 @@ def abrir_tela_adicionar(janela_principal):
 
         if not all([titulo, genero, autor, lancamento, paginas, nota, lido, numero_de_livros, tenho]):
             messagebox.showwarning("Tem alguma coisa errado!", "Preencha todos os campos!")
-        else:
-            messagebox.showinfo("Sucesso!", "Livro adicionado com sucesso!")
+            return
+
+        if autor_id is None:
+            messagebox.showwarning("Aviso", "Selecione um autor cadastrado!")
+            return
+        
+        paginas = int(paginas)
+
+        lido = True if lido == "Sim" else False
+        tenho = True if tenho == "Sim" else False
+
+        cadastro_livros(titulo, genero, lancamento, paginas, numero_de_livros, nota, tenho, lido, autor_id)
+        messagebox.showinfo("Sucesso!", "Livro adicionado com sucesso!")
 
     def apagar_livro():
         selecionar = lista_livros.selection()
@@ -130,6 +144,7 @@ def abrir_tela_adicionar(janela_principal):
             messagebox.showwarning("Aviso", "Selecione um livro para ser apagado!")
         else:
             messagebox.showinfo("Sucesso!", "Livro excluído com sucesso!")
+            return
 
         lista_livros.delete(*selecionar)
 
