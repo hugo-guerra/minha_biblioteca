@@ -64,3 +64,4 @@ def excluir_livro(id_livro):
 
     conexao.commit()
     conexao.close()
+    

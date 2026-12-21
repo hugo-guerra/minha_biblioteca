@@ -55,3 +55,4 @@ def excluir_autor(id_autor):
     conexao.commit()
     print(cursor.rowcount)
     conexao.close()
+    
