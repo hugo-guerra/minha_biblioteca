@@ -64,4 +64,20 @@ def excluir_livro(id_livro):
 
     conexao.commit()
     conexao.close()
-    
+
+def pesquisar_livros(termo):
+    conexao = conectar()
+    cursor = conexao.cursor()
+
+    cursor.execute("""
+        SELECT livros.*, autores.nome
+        FROM livros
+        JOIN autores ON livros.autor_id = autores.id
+        WHERE livros.titulo LIKE ?
+        OR autores.nome LIKE ?
+        OR livros.genero LIKE ?
+    """, (f"%{termo}%", f"%{termo}%", f"%{termo}%"))
+
+    livros = cursor.fetchall()
+    conexao.close()
+    return livros
