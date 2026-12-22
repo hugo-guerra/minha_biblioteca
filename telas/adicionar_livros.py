@@ -172,6 +172,11 @@ def apagar_livro(lista_livros, atualizar_principal, limpar_campos):
 
 def abrir_tela_adicionar(janela_principal, atualizar_principal):
     janela = tk.Toplevel(janela_principal)
+
+    janela.transient(janela_principal)
+    janela.grab_set()
+    janela.focus_set()
+    
     id_livro_selecionado = None
     janela.title("Adicionar um Livro")
     janela.geometry("1200x600")
