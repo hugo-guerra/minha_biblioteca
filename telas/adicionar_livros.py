@@ -100,7 +100,7 @@ def atualizar_lista(lista_livros):
     for livro in livros:
         lista_livros.insert("", "end", iid=str(livro["id"]), values=(livro["titulo"], livro["genero"], livro["nome"]))
 
-def obter_dados_livros(campos, autores):
+def obter_dados_livros(janela, campos, autores):
 
     (campo_titulo, campo_genero, campo_autor, campo_lancamento, campo_paginas, campo_nota, campo_numlivro, campo_lido, campo_tenho) = campos
 
@@ -115,18 +115,18 @@ def obter_dados_livros(campos, autores):
     tenho = campo_tenho.get().strip()
 
     if not all([titulo, genero, autor, lancamento, paginas, nota, lido, numero_de_livros, tenho]):
-        messagebox.showwarning("Tem alguma coisa errado!", "Preencha todos os campos!")
+        messagebox.showwarning("Tem alguma coisa errado!", "Preencha todos os campos!", parent=janela)
         return
 
     autor_id = next((a["id"] for a in autores if a["nome"] == autor), None)
 
     if autor_id is None:
-        messagebox.showwarning("Aviso", "Selecione um autor cadastrado!")
+        messagebox.showwarning("Aviso", "Selecione um autor cadastrado!", parent=janela)
         return
     try:
         paginas = int(paginas)
     except ValueError:
-        messagebox.showerror("Aviso!", "Valor de páginas incorreto, Adicione somente valores inteiros (Ex.: 100)")
+        messagebox.showerror("Aviso!", "Valor de páginas incorreto, Adicione somente valores inteiros (Ex.: 100)", parent=janela)
         return None
 
     lido = True if lido == "Sim" else False
@@ -134,8 +134,8 @@ def obter_dados_livros(campos, autores):
 
     return (titulo, genero, lancamento, paginas, numero_de_livros, nota, tenho, lido, autor_id)
 
-def adicionar(campos, autores, lista_livros, atualizar_principal, limpar_campos):
-    dados = obter_dados_livros(campos, autores)
+def adicionar(janela, campos, autores, lista_livros, atualizar_principal, limpar_campos):
+    dados = obter_dados_livros(janela, campos, autores)
 
     if dados is None:
         return
@@ -147,18 +147,19 @@ def adicionar(campos, autores, lista_livros, atualizar_principal, limpar_campos)
 
     limpar_campos()
 
-    messagebox.showinfo(TITULO_SUCESSO, "Livro adicionado com sucesso!")
+    messagebox.showinfo(TITULO_SUCESSO, "Livro adicionado com sucesso!", parent=janela)
+    limpar_campos()
 
-def apagar_livro(lista_livros, atualizar_principal, limpar_campos):
+def apagar_livro(janela, lista_livros, atualizar_principal, limpar_campo):
     selecionar = lista_livros.selection()
 
     if not selecionar:
-        messagebox.showwarning("Aviso", "Selecione um livro para ser apagado!")
+        messagebox.showwarning("Aviso", "Selecione um livro para ser apagado!", parent=janela)
         return
 
     livro_id = int(selecionar[0])
 
-    confirmar = messagebox.askyesno("Confirmar exclusão", "Tem certeza de que deseja excluir este livro?")
+    confirmar = messagebox.askyesno("Confirmar exclusão", "Tem certeza de que deseja excluir este livro?", parent=janela)
 
     if not confirmar:
         return
@@ -166,9 +167,9 @@ def apagar_livro(lista_livros, atualizar_principal, limpar_campos):
     excluir_livro(livro_id)
     atualizar_lista(lista_livros)
     atualizar_principal()
-    limpar_campos()
+    limpar_campo()
 
-    messagebox.showinfo(TITULO_SUCESSO, "Livro excluído com sucesso!")
+    messagebox.showinfo(TITULO_SUCESSO, "Livro excluído com sucesso!", parent=janela)
 
 def abrir_tela_adicionar(janela_principal, atualizar_principal):
     janela = tk.Toplevel(janela_principal)
@@ -176,7 +177,7 @@ def abrir_tela_adicionar(janela_principal, atualizar_principal):
     janela.transient(janela_principal)
     janela.grab_set()
     janela.focus_set()
-    
+
     id_livro_selecionado = None
     janela.title("Adicionar um Livro")
     janela.geometry("1200x600")
@@ -273,10 +274,10 @@ def abrir_tela_adicionar(janela_principal, atualizar_principal):
         nonlocal id_livro_selecionado
 
         if id_livro_selecionado is None:
-            messagebox.showwarning("Aviso", "Selecione uma livro para atualizar!")
+            messagebox.showwarning("Aviso", "Selecione uma livro para atualizar!", parent=janela)
             return
 
-        dados = obter_dados_livros(campos, autores)
+        dados = obter_dados_livros(janela, campos, autores)
 
         if dados is None:
             return
@@ -288,13 +289,13 @@ def abrir_tela_adicionar(janela_principal, atualizar_principal):
 
         limpar_campo()
 
-        messagebox.showinfo(TITULO_SUCESSO, "Livro atualizado com sucesso!")
+        messagebox.showinfo(TITULO_SUCESSO, "Livro atualizado com sucesso!", parent=janela)
     
-    botao_adicionar = ttk.Button(frame_dados, text="Adicionar", width=20, command=lambda: adicionar(campos, autores, lista_livros, atualizar_principal, limpar_campo))
+    botao_adicionar = ttk.Button(frame_dados, text="Adicionar", width=20, command=lambda: adicionar(janela, campos, autores, lista_livros, atualizar_principal, limpar_campo))
     botao_adicionar.grid(row=18, column=0, pady=0)
 
     botao_atualizar = ttk.Button(frame_dados, text="Atualizar", width=20, command=atualizar)
     botao_atualizar.grid(row=20, column=0, pady=0)
 
-    botao_apagar = tk.Button(frame_lista, text="Apagar", width=20, command=lambda: apagar_livro(lista_livros, atualizar_principal, limpar_campo))
+    botao_apagar = tk.Button(frame_lista, text="Apagar", width=20, command=lambda: apagar_livro(janela, lista_livros, atualizar_principal, limpar_campo))
     botao_apagar.grid(row=2, column=0, pady=20)
