@@ -2,7 +2,7 @@ import tkinter as tk
 from tkinter import ttk
 from telas.adicionar_livros import abrir_tela_adicionar
 from telas.autores import abrir_tela_autores
-from banco.livros import listar_livros
+from banco.livros import listar_livros, pesquisar_livros
 
 def abrir_tela_livros(janela_principal):
 
@@ -12,8 +12,19 @@ def abrir_tela_livros(janela_principal):
     titulo_principal = tk.Frame(janela_principal, padx=30, pady=20)
     titulo_principal.pack(fill="both", expand=True)
 
-    titulo = tk.Label(titulo_principal, text="Biblioteca", font=("Ariel, 20"))
+    titulo = tk.Label(titulo_principal, text="Biblioteca", font=("Ariel", 20))
     titulo.pack(pady=(0,35))
+
+    frame_pesquisa = tk.Frame(titulo_principal)
+    frame_pesquisa.pack(fill="x", pady=(0, 15))
+
+    campo_pesquisar = ttk.Entry(frame_pesquisa, width=40)
+    campo_pesquisar.pack(side="right", padx=(0, 10))
+
+    campo_pesquisar.bind("<KeyRelease>", lambda event: pesquisar())
+
+    label_pesquisa = tk.Label(frame_pesquisa, text="Pesquisar:", font=("Arial", 10))
+    label_pesquisa.pack(side="right", padx=(0, 10))
 
     tabela_livros = tk.Frame(titulo_principal)
     tabela_livros.pack(fill="x")
@@ -48,6 +59,20 @@ def abrir_tela_livros(janela_principal):
 
     contador_nao_tenho = tk.Label(titulo_principal, text="Livro que não tenho: 0", font=("Arial", 12))
     contador_nao_tenho.pack(anchor="e")
+
+    def pesquisar():
+        termo = campo_pesquisar.get().strip()
+
+        for item in tabela.get_children():
+            tabela.delete(item)
+
+        livros = pesquisar_livros(termo)
+
+        for livro in livros:
+            lido = "Sim" if livro["lido"] == 1 else "Não"
+            tenho = "Sim" if livro["tenho"] == 1 else "Não"
+
+            tabela.insert("", "end", values=(livro["titulo"], livro["genero"], livro["nome"], livro["lancamento"], livro["paginas"], livro["nota"], lido, livro["n_de_livros"], tenho))
 
     def atualizar_tabela():
         quantidade_tenho = 0
