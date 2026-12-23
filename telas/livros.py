@@ -35,6 +35,18 @@ def criar_tabela(titulo_principal):
 
     return tabela
 
+def criar_barra_pesquisa(titulo_principal):
+    frame_pesquisa = tk.Frame(titulo_principal)
+    frame_pesquisa.pack(fill="x", pady=(0, 15))
+
+    campo_pesquisar = ttk.Entry(frame_pesquisa, width=40)
+    campo_pesquisar.pack(side="right", padx=(0, 10))
+
+    label_pesquisa = tk.Label(frame_pesquisa, text="Pesquisar:", font=("Arial", 10))
+    label_pesquisa.pack(side="right", padx=(0, 10))
+
+    return campo_pesquisar
+
 def abrir_tela_livros(janela_principal):
 
     janela_principal.title("Biblioteca")
@@ -43,31 +55,25 @@ def abrir_tela_livros(janela_principal):
     titulo_principal = tk.Frame(janela_principal, padx=30, pady=20)
     titulo_principal.pack(fill="both", expand=True)
 
-    titulo = tk.Label(titulo_principal, text="Biblioteca", font=("Ariel", 20))
+    titulo = tk.Label(titulo_principal, text="Biblioteca", font=("Arial", 20))
     titulo.pack(pady=(0,35))
 
-    frame_pesquisa = tk.Frame(titulo_principal)
-    frame_pesquisa.pack(fill="x", pady=(0, 15))
-
-    campo_pesquisar = ttk.Entry(frame_pesquisa, width=40)
-    campo_pesquisar.pack(side="right", padx=(0, 10))
-
+    campo_pesquisar = criar_barra_pesquisa(titulo_principal)
     campo_pesquisar.bind("<KeyRelease>", lambda event: pesquisar())
 
-    label_pesquisa = tk.Label(frame_pesquisa, text="Pesquisar:", font=("Arial", 10))
-    label_pesquisa.pack(side="right", padx=(0, 10))
+    tabela = criar_tabela(titulo_principal)
 
     contador_tenho = tk.Label(titulo_principal, text="Livros que tenho: 0", font=("Arial", 12))
     contador_tenho.pack(anchor="e")
 
-    contador_nao_tenho = tk.Label(titulo_principal, text="Livro que não tenho: 0", font=("Arial", 12))
+    contador_nao_tenho = tk.Label(titulo_principal, text="Livros que não tenho: 0", font=("Arial", 12))
     contador_nao_tenho.pack(anchor="e")
 
     def preencher_tabela(livros):
         quantidade_tenho = 0
         quantidade_nao_tenho = 0
 
-        for item in tabala.get_children():
+        for item in tabela.get_children():
             tabela.delete(item)
 
         for livro in livros:
@@ -81,8 +87,8 @@ def abrir_tela_livros(janela_principal):
 
             tabela.insert("", "end", values=(livro["titulo"], livro["genero"], livro["nome"], livro["lancamento"], livro["paginas"], livro["nota"], lido, livro["n_de_livros"], tenho))
 
-            contador_tenho.confing(text=f"Livros que tenho: {quantidade_tenho}")
-            contador_nao_tenho.config(text=f"Livros que não tenho: {quantidade_nao_tenho}")
+        contador_tenho.config(text=f"Livros que tenho: {quantidade_tenho}")
+        contador_nao_tenho.config(text=f"Livros que não tenho: {quantidade_nao_tenho}")
 
     def pesquisar():
         termo = campo_pesquisar.get().strip()
@@ -104,5 +110,3 @@ def abrir_tela_livros(janela_principal):
 
     botao_autores = ttk.Button(botoes, text="Cadastrar Autores", width=25, command=lambda: abrir_tela_autores(janela_principal))
     botao_autores.pack(side="right")
-
-    janela_principal.mainloop()
